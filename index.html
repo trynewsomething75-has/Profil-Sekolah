@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SMA Negeri Cerdas Nusantara — Profil Sekolah</title>
+
+  <!-- CSS internal: tema biru-abu, terinspirasi gaya editorial STUDYVAULT -->
+  <style>
+    :root {
+      --navy: #0f1722;
+      --navy-2: #172233;
+      --blue: #3b82f6;
+      --blue-d: #1d4ed8;
+      --gray-1: #f1f4f8;
+      --gray-2: #dfe5ee;
+      --gray-3: #8a96a8;
+      --gray-4: #4a5568;
+      --ink: #121a27;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; font-family: "Segoe UI", Arial, sans-serif; background: var(--gray-1); color: var(--ink); line-height: 1.7; }
+    a { color: var(--blue-d); }
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 0 22px; }
+
+    /* ---------- Navigasi ---------- */
+    nav { position: sticky; top: 0; z-index: 10; background: rgba(15,23,34,.92); backdrop-filter: blur(8px); border-bottom: 1px solid #243247; }
+    nav .wrap { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; padding-top: 12px; padding-bottom: 12px; }
+    .logo { color: #fff; font-weight: 800; letter-spacing: 2px; text-decoration: none; font-size: 15px; }
+    .logo span { display: inline-block; background: var(--blue); color: #fff; width: 30px; height: 30px; line-height: 30px; text-align: center; border-radius: 8px; margin-right: 8px; letter-spacing: 0; }
+    .menu a { color: #b9c4d6; text-decoration: none; font-size: 13px; margin-left: 18px; letter-spacing: 1px; text-transform: uppercase; }
+    .menu a:hover { color: #fff; }
+
+    /* ---------- Hero ---------- */
+    header { background: radial-gradient(circle at 80% 20%, #1e3a6b 0%, var(--navy) 55%); color: #fff; padding: 90px 0 70px; }
+    .kicker { font-size: 12px; letter-spacing: 3px; text-transform: uppercase; color: #8fb4f5; font-weight: 700; margin: 0 0 14px; }
+    header h1 { font-size: clamp(34px, 6vw, 64px); line-height: 1.1; margin: 0 0 18px; letter-spacing: -1px; }
+    header h1 em { color: var(--blue); font-style: normal; }
+    header p.lead { max-width: 620px; color: #c3cde0; font-size: 18px; }
+    .btn { display: inline-block; background: var(--blue); color: #fff; border: 0; padding: 13px 26px; border-radius: 999px; font-weight: 700; text-decoration: none; cursor: pointer; font-size: 15px; margin-top: 12px; transition: .2s; }
+    .btn:hover { background: var(--blue-d); transform: translateY(-2px); }
+    .btn.ghost { background: transparent; border: 1px solid #5b6b85; margin-left: 8px; }
+    .btn.ghost:hover { background: #243247; }
+
+    /* ---------- Strip ---------- */
+    .strip { background: var(--blue); color: #fff; text-align: center; padding: 10px; font-size: 13px; letter-spacing: 4px; font-weight: 700; }
+
+    /* ---------- Statistik ---------- */
+    .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 16px; margin-top: -40px; position: relative; }
+    .stat { background: #fff; border-radius: 16px; padding: 22px; box-shadow: 0 8px 24px rgba(15,23,34,.12); border-top: 4px solid var(--blue); }
+    .stat b { display: block; font-size: 38px; color: var(--navy); line-height: 1; }
+    .stat span { color: var(--gray-3); font-size: 12px; letter-spacing: 2px; text-transform: uppercase; }
+
+    /* ---------- Seksi ---------- */
+    section { padding: 70px 0 10px; }
+    section h2 { font-size: clamp(26px, 4vw, 40px); margin: 0 0 10px; letter-spacing: -.5px; }
+    section h3 { color: var(--blue-d); margin-top: 30px; }
+    .num { color: var(--blue); font-weight: 800; font-size: 13px; letter-spacing: 3px; text-transform: uppercase; display: block; margin-bottom: 6px; }
+    .card { background: #fff; border-radius: 18px; padding: 28px; box-shadow: 0 2px 10px rgba(15,23,34,.06); }
+    .two { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 22px; }
+    mark { background: #cfe0ff; color: var(--navy); padding: 1px 6px; border-radius: 4px; }
+    ol li, ul li { margin-bottom: 6px; }
+
+    /* ---------- Galeri ---------- */
+    .galeri { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px; }
+    .galeri figure { margin: 0; background: #fff; border-radius: 16px; overflow: hidden; box-shadow: 0 2px 10px rgba(15,23,34,.08); transition: .25s; }
+    .galeri figure:hover { transform: translateY(-6px); box-shadow: 0 14px 30px rgba(29,78,216,.18); }
+    .galeri img { width: 100%; height: 190px; object-fit: cover; display: block; }
+    .galeri figcaption { padding: 14px 18px; font-weight: 600; display: flex; justify-content: space-between; color: var(--navy); }
+    .galeri figcaption span { color: var(--blue); }
+
+    /* ---------- Tabel ---------- */
+    .scroll { overflow-x: auto; border-radius: 14px; }
+    table { border-collapse: collapse; width: 100%; background: #fff; }
+    th { background: var(--navy-2); color: #fff; text-align: left; padding: 14px; font-size: 13px; letter-spacing: 1.5px; text-transform: uppercase; }
+    td { padding: 13px 14px; border-bottom: 1px solid var(--gray-2); }
+    tr:nth-child(even) td { background: #f7f9fc; }
+    tr:hover td { background: #e6eefc; }
+
+    /* ---------- Media ---------- */
+    video { width: 100%; border-radius: 14px; background: #000; }
+    audio { width: 100%; margin-top: 8px; }
+
+    /* ---------- Formulir ---------- */
+    form label { display: block; font-weight: 600; font-size: 14px; margin-bottom: 4px; color: var(--gray-4); }
+    input, select, textarea { width: 100%; padding: 12px 14px; margin-bottom: 16px; border: 1px solid #c6cfdd; border-radius: 10px; font: inherit; background: var(--gray-1); }
+    input:focus, select:focus, textarea:focus { outline: 2px solid var(--blue); background: #fff; }
+    button.btn { font-family: inherit; }
+    .pesan-item { border-left: 4px solid var(--blue); background: var(--gray-1); padding: 12px 16px; border-radius: 0 10px 10px 0; margin-bottom: 12px; }
+    .pesan-item small { color: var(--gray-3); }
+    #status { font-weight: 600; color: #15803d; min-height: 24px; }
+
+    /* ---------- Footer ---------- */
+    footer { background: var(--navy); color: #9fb0c8; text-align: center; padding: 50px 20px; margin-top: 80px; }
+    footer q { display: block; color: #fff; font-size: 22px; margin-bottom: 10px; quotes: "“" "”"; }
+  </style>
+</head>
+
+<body>
+
+  <!-- ===== NAVIGASI: link ke bagian-bagian halaman ===== -->
+  <nav>
+    <div class="wrap">
+      <a class="logo" href="#beranda"><span>S.</span>CERDAS NUSANTARA</a>
+      <div class="menu">
+        <a href="#tentang">Tentang</a>
+        <a href="#galeri">Galeri</a>
+        <a href="#peminatan">Peminatan</a>
+        <a href="#media">Media</a>
+        <a href="#kontak">Kontak</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ===== HEADER / HERO ===== -->
+  <header id="beranda">
+    <div class="wrap">
+      <p class="kicker">Profil Sekolah · Tahun Ajaran 2026/2027</p>
+      <h1>Cerdas hari ini, <em>siap</em> menghadapi masa depan.</h1>
+      <p class="lead"><i>Selamat datang di website resmi SMA Negeri Cerdas Nusantara</i> — tempat siswa belajar, berkarya, dan berprestasi.</p>
+      <a class="btn" href="#tentang">Kenali Sekolah ↗</a>
+      <a class="btn ghost" href="#kontak">Hubungi Kami</a>
+    </div>
+  </header>
+
+  <div class="strip">BELAJAR · BERKARYA · BERPRESTASI</div>
+
+  <main class="wrap">
+
+    <!-- ===== STATISTIK ===== -->
+    <div class="stats">
+      <div class="stat"><b>1985</b><span>Tahun berdiri</span></div>
+      <div class="stat"><b>445</b><span>Siswa aktif</span></div>
+      <div class="stat"><b>13</b><span>Rombel kelas</span></div>
+      <div class="stat"><b>A</b><span>Akreditasi</span></div>
+    </div>
+
+    <!-- ===== TENTANG ===== -->
+    <section id="tentang">
+      <span class="num">01 — Tentang</span>
+      <h2>Mengenal sekolah kami</h2>
+
+      <div class="two">
+        <div class="card">
+          <h3 style="margin-top:0">Sekilas Profil</h3>
+          <p>
+            <strong>SMA Negeri Cerdas Nusantara</strong> berdiri sejak tahun <b>1985</b> dan berlokasi di Semarang, Jawa Tengah.
+            Sekolah ini berstatus <mark>akreditasi A</mark> dan telah meluluskan ribuan siswa berprestasi.
+          </p>
+          <p>
+            Kami percaya bahwa <i>belajar itu menyenangkan</i>, setiap siswa adalah <u>pribadi yang unik</u>,
+            dan <em>layak mendapat kesempatan terbaik</em>.
+          </p>
+          <p>Info pendidikan nasional: <a href="https://www.kemendikdasmen.go.id" target="_blank">situs Kemendikdasmen</a>.</p>
+        </div>
+
+        <div class="card">
+          <h3 style="margin-top:0">Visi dan Misi</h3>
+          <p><b>Visi:</b> Menjadi sekolah unggul yang melahirkan lulusan beriman, cerdas, dan berdaya saing global.</p>
+          <p><b>Misi:</b></p>
+          <!-- Ordered list: daftar bernomor -->
+          <ol>
+            <li>Menyelenggarakan pembelajaran aktif dan inovatif.</li>
+            <li>Menanamkan nilai karakter dan budi pekerti.</li>
+            <li>Mengembangkan bakat dan minat siswa.</li>
+            <li>Menjalin kerja sama dengan dunia usaha dan industri.</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== GALERI: gambar diambil dari folder "gambar" ===== -->
+    <section id="galeri">
+      <span class="num">02 — Galeri</span>
+      <h2>Fasilitas sekolah</h2>
+      <p>Berikut fasilitas yang menunjang kegiatan belajar:</p>
+
+      <div class="galeri">
+        <figure>
+          <img src="gambar/gedung.jpg" alt="Gedung sekolah tampak depan">
+          <figcaption>Gedung Sekolah <span>01 ↗</span></figcaption>
+        </figure>
+        <figure>
+          <img src="gambar/lab.png" alt="Laboratorium komputer">
+          <figcaption>Lab Komputer <span>02 ↗</span></figcaption>
+        </figure>
+        <figure>
+          <img src="gambar/perpustakaan.png" alt="Perpustakaan sekolah">
+          <figcaption>Perpustakaan <span>03 ↗</span></figcaption>
+        </figure>
+        <figure>
+          <img src="gambar/lapangan.png" alt="Lapangan olahraga">
+          <figcaption>Lapangan Olahraga <span>04 ↗</span></figcaption>
+        </figure>
+      </div>
+
+      <h3>Fasilitas lainnya</h3>
+      <!-- Unordered list: daftar berpoin -->
+      <ul>
+        <li>Laboratorium IPA (Fisika, Kimia, Biologi)</li>
+        <li>Perpustakaan digital dan ruang baca</li>
+        <li>Musala dan ruang seni</li>
+        <li>Akses Wi-Fi di area belajar</li>
+      </ul>
+    </section>
+
+    <!-- ===== TABEL PEMINATAN & EKSKUL ===== -->
+    <section id="peminatan">
+      <span class="num">03 — Data</span>
+      <h2>Peminatan &amp; Ekstrakurikuler</h2>
+
+      <h3>Data Peminatan dan Jumlah Siswa</h3>
+      <div class="scroll">
+        <table>
+          <tr>
+            <th>No</th>
+            <th>Peminatan</th>
+            <th>Jumlah Kelas</th>
+            <th>Jumlah Siswa</th>
+          </tr>
+          <tr><td>1</td><td>MIPA</td><td>6</td><td>210</td></tr>
+          <tr><td>2</td><td>IPS</td><td>5</td><td>175</td></tr>
+          <tr><td>3</td><td>Bahasa</td><td>2</td><td>60</td></tr>
+        </table>
+      </div>
+
+      <h3>Jadwal Ekstrakurikuler</h3>
+      <div class="scroll">
+        <table>
+          <tr>
+            <th>Hari</th>
+            <th>Kegiatan</th>
+            <th>Waktu</th>
+          </tr>
+          <tr><td>Senin</td><td>Pramuka</td><td>15.00 - 17.00</td></tr>
+          <tr><td>Rabu</td><td>Robotik</td><td>15.00 - 17.00</td></tr>
+          <tr><td>Jumat</td><td>Paduan Suara</td><td>14.30 - 16.00</td></tr>
+        </table>
+      </div>
+    </section>
+
+    <!-- ===== VIDEO & AUDIO: file diambil dari folder "video" dan "audio" ===== -->
+    <section id="media">
+      <span class="num">04 — Media</span>
+      <h2>Video &amp; audio</h2>
+      <div class="two">
+        <div class="card">
+          <h3 style="margin-top:0">Video Profil Sekolah</h3>
+          <video controls poster="gambar/gedung.jpg">
+            <source src="video/profil.mp4" type="video/mp4">
+            Maaf, browser kamu tidak mendukung tag video.
+          </video>
+        </div>
+        <div class="card">
+          <h3 style="margin-top:0">Mars Sekolah</h3>
+          <p>Putar lagu berikut untuk mendengarkan mars sekolah kami.</p>
+          <audio controls>
+            <source src="audio/mars.mp3" type="audio/mpeg">
+            Maaf, browser kamu tidak mendukung tag audio.
+          </audio>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== FORMULIR KONTAK: data disimpan di browser (localStorage) ===== -->
+    <section id="kontak">
+      <span class="num">05 — Kontak</span>
+      <h2>Hubungi kami</h2>
+      <div class="two">
+        <div class="card">
+          <form id="formKontak" action="#" method="post">
+            <label for="nama">Nama Lengkap</label>
+            <input type="text" id="nama" name="nama" placeholder="Masukkan nama" required>
+
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" placeholder="contoh@email.com" required>
+
+            <label for="keperluan">Keperluan</label>
+            <select id="keperluan" name="keperluan">
+              <option value="Informasi PPDB">Informasi PPDB</option>
+              <option value="Kerja Sama">Kerja Sama</option>
+              <option value="Kritik dan Saran">Kritik dan Saran</option>
+            </select>
+
+            <label for="pesan">Pesan</label>
+            <textarea id="pesan" name="pesan" rows="5" placeholder="Tulis pesanmu di sini..." required></textarea>
+
+            <button type="submit" class="btn">Kirim Pesan ↗</button>
+            <p id="status"></p>
+          </form>
+        </div>
+
+        <div class="card">
+          <h3 style="margin-top:0">Pesan Tersimpan (<span id="jumlah">0</span>)</h3>
+          <div id="daftarPesan"><p>Belum ada pesan.</p></div>
+          <button type="button" class="btn" id="btnUnduh">Unduh CSV</button>
+          <button type="button" class="btn ghost" id="btnHapus" style="color:#4a5568;border-color:#8a96a8">Hapus Semua</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== FOOTER ===== -->
+  <footer>
+    <q>Belajar hari ini, persiapkan masa depan.</q>
+    <p>&copy; 2026 SMA Negeri Cerdas Nusantara</p>
+  </footer>
+
+  <!-- ===== JAVASCRIPT: menyimpan data formulir ke localStorage ===== -->
+  <script>
+    var KUNCI = "pesanKontak";
+
+    // Ambil data tersimpan (kembalikan array kosong jika belum ada)
+    function ambilData() {
+      try { return JSON.parse(localStorage.getItem(KUNCI)) || []; }
+      catch (e) { return []; }
+    }
+
+    // Cegah karakter HTML agar aman ditampilkan
+    function aman(t) {
+      var d = document.createElement("div");
+      d.textContent = t;
+      return d.innerHTML;
+    }
+
+    // Tampilkan semua pesan tersimpan
+    function tampil() {
+      var data = ambilData();
+      document.getElementById("jumlah").textContent = data.length;
+      var kotak = document.getElementById("daftarPesan");
+      if (data.length === 0) { kotak.innerHTML = "<p>Belum ada pesan.</p>"; return; }
+      var html = "";
+      for (var i = data.length - 1; i >= 0; i--) {
+        var p = data[i];
+        html += '<div class="pesan-item"><b>' + aman(p.nama) + '</b> <small>(' + aman(p.email) + ')</small><br>' +
+                '<small>' + aman(p.keperluan) + ' · ' + aman(p.waktu) + '</small><p style="margin:6px 0 0">' + aman(p.pesan) + '</p></div>';
+      }
+      kotak.innerHTML = html;
+    }
+
+    // Saat formulir dikirim: simpan, lalu kosongkan isian
+    document.getElementById("formKontak").addEventListener("submit", function (e) {
+      e.preventDefault();
+      var data = ambilData();
+      data.push({
+        nama: document.getElementById("nama").value,
+        email: document.getElementById("email").value,
+        keperluan: document.getElementById("keperluan").value,
+        pesan: document.getElementById("pesan").value,
+        waktu: new Date().toLocaleString("id-ID")
+      });
+      try {
+        localStorage.setItem(KUNCI, JSON.stringify(data));
+        document.getElementById("status").textContent = "✔ Pesan berhasil disimpan!";
+      } catch (err) {
+        document.getElementById("status").textContent = "Gagal menyimpan data.";
+      }
+      this.reset();
+      tampil();
+    });
+
+    // Unduh semua pesan sebagai file CSV (bisa dibuka di Excel)
+    document.getElementById("btnUnduh").addEventListener("click", function () {
+      var data = ambilData();
+      if (data.length === 0) { alert("Belum ada data untuk diunduh."); return; }
+      var baris = ["Waktu,Nama,Email,Keperluan,Pesan"];
+      data.forEach(function (p) {
+        var k = [p.waktu, p.nama, p.email, p.keperluan, p.pesan].map(function (v) {
+          return '"' + String(v).replace(/"/g, '""') + '"';
+        });
+        baris.push(k.join(","));
+      });
+      var blob = new Blob(["\ufeff" + baris.join("\n")], { type: "text/csv;charset=utf-8" });
+      var a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "pesan-kontak.csv";
+      a.click();
+    });
+
+    // Hapus semua data
+    document.getElementById("btnHapus").addEventListener("click", function () {
+      if (confirm("Hapus semua pesan tersimpan?")) {
+        localStorage.removeItem(KUNCI);
+        tampil();
+      }
+    });
+
+    tampil();
+  </script>
+
+</body>
+</html>
